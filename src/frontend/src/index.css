@@ -1,0 +1,187 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark-first theme: deep slate-navy */
+    --background: 0.15 0.02 260;
+    --foreground: 0.93 0.01 260;
+
+    --card: 0.17 0.025 260;
+    --card-foreground: 0.93 0.01 260;
+
+    --popover: 0.17 0.025 260;
+    --popover-foreground: 0.93 0.01 260;
+
+    /* Primary: electric cyan */
+    --primary: 0.72 0.18 195;
+    --primary-foreground: 0.12 0.02 260;
+
+    /* Secondary: muted slate */
+    --secondary: 0.24 0.03 260;
+    --secondary-foreground: 0.85 0.01 260;
+
+    --muted: 0.22 0.025 260;
+    --muted-foreground: 0.58 0.03 260;
+
+    /* Accent: vibrant indigo */
+    --accent: 0.55 0.22 280;
+    --accent-foreground: 0.97 0 0;
+
+    --destructive: 0.55 0.22 15;
+    --destructive-foreground: 0.97 0 0;
+
+    --border: 0.25 0.03 260;
+    --input: 0.25 0.03 260;
+    --ring: 0.72 0.18 195;
+
+    --radius: 0.75rem;
+
+    /* Score colors */
+    --score-low: 0.58 0.22 25;
+    --score-mid: 0.75 0.18 80;
+    --score-high: 0.68 0.2 155;
+
+    /* SDG colors */
+    --sdg4: 0.45 0.2 22;
+    --sdg8: 0.38 0.18 18;
+    --sdg9: 0.62 0.19 48;
+
+    /* Chart */
+    --chart-1: 0.72 0.18 195;
+    --chart-2: 0.55 0.22 280;
+    --chart-3: 0.68 0.2 155;
+    --chart-4: 0.75 0.18 80;
+    --chart-5: 0.58 0.22 25;
+
+    /* Sidebar */
+    --sidebar: 0.13 0.02 260;
+    --sidebar-foreground: 0.93 0.01 260;
+    --sidebar-primary: 0.72 0.18 195;
+    --sidebar-primary-foreground: 0.12 0.02 260;
+    --sidebar-accent: 0.22 0.025 260;
+    --sidebar-accent-foreground: 0.85 0.01 260;
+    --sidebar-border: 0.22 0.025 260;
+    --sidebar-ring: 0.72 0.18 195;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: oklch(0.18 0.025 260 / 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid oklch(0.32 0.04 260 / 0.5);
+}
+
+/* Gradient mesh background */
+.bg-mesh {
+  background-color: oklch(0.15 0.02 260);
+  background-image: radial-gradient(
+      ellipse 80% 50% at 20% 0%,
+      oklch(0.25 0.08 260 / 0.4) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 80% 100%,
+      oklch(0.3 0.12 195 / 0.25) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 50% 30% at 60% 40%,
+      oklch(0.22 0.1 280 / 0.2) 0%,
+      transparent 50%
+    );
+}
+
+/* Score ring animations */
+@keyframes score-fill {
+  from {
+    stroke-dashoffset: 440;
+  }
+}
+
+.score-ring {
+  animation: score-fill 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Skill chip hover */
+.skill-chip {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.skill-chip:hover {
+  transform: translateY(-1px);
+}
+
+/* Shimmer loading */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(0.22 0.025 260) 25%,
+    oklch(0.28 0.04 260) 50%,
+    oklch(0.22 0.025 260) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Glow effects */
+.glow-cyan {
+  box-shadow: 0 0 30px oklch(0.72 0.18 195 / 0.25), 0 0 60px
+    oklch(0.72 0.18 195 / 0.1);
+}
+
+.glow-text {
+  text-shadow: 0 0 40px oklch(0.72 0.18 195 / 0.4);
+}
+
+/* Grid pattern overlay */
+.grid-pattern {
+  background-image: linear-gradient(
+      oklch(0.28 0.04 260 / 0.15) 1px,
+      transparent 1px
+    ), linear-gradient(90deg, oklch(0.28 0.04 260 / 0.15) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
